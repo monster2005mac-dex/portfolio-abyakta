@@ -302,7 +302,6 @@
     metalness: 0.0,
     roughness: 0.05,
     transmission: 0.92,
-    thickness: 0.4,
     clearcoat: 1.0,
     clearcoatRoughness: 0.05,
     ior: 1.45,

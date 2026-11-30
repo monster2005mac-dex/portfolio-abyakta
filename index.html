@@ -3,128 +3,66 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Abyakta Prakash Pradhan — B.Tech CS (AI &amp; ML) Portfolio. Full-stack web engineering, applied AI/ML tooling, and verified S&amp;AI open-source contributions.">
+  <meta name="theme-color" content="#f5f2eb">
+  <meta name="description" content="Abyakta Prakash Pradhan — a CS student building thoughtful software at the intersection of the web, AI, and the people who use them.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Abyakta Prakash Pradhan — 3D Engineering &amp; AI/ML Portfolio">
-  <meta property="og:description" content="B.Tech CS (AI &amp; ML) at Newton School of Technology (ADYPU, Pune). 10 verified S&amp;AI PRs, 17 public GitHub repos, and National Finalist at CodeNexus India 2026.">
+  <meta property="og:title" content="Abyakta Prakash Pradhan — Independent Builder">
+  <meta property="og:description" content="Thoughtful software at the intersection of the web, AI, and the people who use them. Explore selected work, open-source contributions, and experiments.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <title>Abyakta Prakash Pradhan — S&amp;AI Project Portfolio</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <title>Abyakta Prakash Pradhan — Independent Builder</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Preloader -->
-  <div class="preloader" aria-hidden="true">
-    <div class="preloader-ring"></div>
-    <p class="preloader-text">Initializing 3D Scene</p>
-  </div>
-
-  <!-- Reading Progress Bar -->
   <div class="progress-bar" aria-hidden="true"></div>
-
-  <!-- 3D WebGL Background -->
-  <canvas id="webgl-bg" aria-hidden="true"></canvas>
-  <div class="orbit-tooltip" id="orbit-tooltip" role="status" aria-live="polite"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <!-- 3D Scene HUD -->
-  <div class="scene-hud" role="group" aria-label="3D Scene Controls">
-    <button class="hud-btn" id="hud-pulse" type="button">Pulse Core</button>
-    <button class="hud-btn" id="hud-orbit" type="button" aria-pressed="false">Orbit 3D</button>
-    <label class="hue-control" title="Change the scene accent color">
-      <span class="sr-only">Scene accent color</span>
-      <input id="hue-wheel" type="color" value="#38bdf8" aria-label="Scene accent color">
-    </label>
-    <button class="hud-btn" id="hud-reset" type="button">Reset</button>
-  </div>
-
-  <!-- Back to Top -->
   <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
 
-  <!-- Fixed Header -->
   <header class="site-header">
     <div class="header-inner">
-      <a class="logo" href="#top">Abyakta<span>.3D</span></a>
-
+      <a class="logo" href="#top" aria-label="Abyakta Prakash Pradhan, home">AP<span>—</span></a>
       <nav aria-label="Primary navigation">
         <ul class="nav-links">
-          <li><a href="#about">1. About Me</a></li>
-          <li><a href="#skills">2. Skills</a></li>
-          <li><a href="#contributions">3. Contributions</a></li>
-          <li><a href="#projects">4. Projects</a></li>
-          <li><a href="#education">5. Education</a></li>
-          <li><a href="#contact">6. Contact</a></li>
+          <li><a href="#projects">Selected work</a></li>
+          <li><a href="#contributions">Open source</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a class="nav-contact" href="#contact">Let&apos;s talk <span aria-hidden="true">↗</span></a></li>
         </ul>
       </nav>
-
-      <button class="burger" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <button class="burger" type="button" aria-label="Toggle navigation menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </header>
-
-  <!-- Mobile Nav Overlay -->
   <nav class="mobile-nav" aria-label="Mobile navigation">
-    <a href="#about">1. About Me</a>
-    <a href="#skills">2. Skills</a>
-    <a href="#contributions">3. Contributions</a>
-    <a href="#projects">4. Projects</a>
-    <a href="#education">5. Education</a>
-    <a href="#contact">6. Contact</a>
+    <a href="#projects">Selected work</a><a href="#contributions">Open source</a><a href="#about">About</a><a href="#contact">Let&apos;s talk ↗</a>
   </nav>
 
   <div class="site-frame" id="top">
-    <!-- Hero -->
     <section class="hero" aria-label="Introduction">
-      <div class="hero-badge">B.Tech CS (AI &amp; ML) · Class of 2030</div>
-      <h1 class="hero-title">
-        Abyakta Prakash<br>
-        <span class="gradient-text">Pradhan</span>
-      </h1>
-      <p class="hero-subtitle">
-        Newton School of Technology (ADYPU, Pune) · Full-Stack Web Engineering, Applied AI/ML Tooling &amp; Automated Browser Testing · GitHub:
-        <a href="https://github.com/monster2005mac-dex">monster2005mac-dex</a>
-      </p>
-      <div class="hero-cta-group">
-        <a class="btn btn-primary" href="#projects">Explore Projects</a>
-        <a class="btn btn-glass" href="#contributions">10 Verified S&amp;AI PRs</a>
-        <a class="btn btn-glass" href="https://github.com/monster2005mac-dex">GitHub Profile</a>
-        <button class="btn btn-glass" id="print-cv-btn" type="button">Save / Print CV</button>
-      </div>
-
-      <div class="hero-stats" aria-label="Portfolio Metrics">
-        <div class="stat-pill">
-          <span class="stat-value">10</span>
-          <span class="stat-label">Verified PRs</span>
-        </div>
-        <div class="stat-pill">
-          <span class="stat-value" id="stat-repos">17</span>
-          <span class="stat-label">Public Repos</span>
-        </div>
-        <div class="stat-pill">
-          <span class="stat-value">3</span>
-          <span class="stat-label">Featured Systems</span>
-        </div>
-        <div class="stat-pill">
-          <span class="stat-value">102/102</span>
-          <span class="stat-label">Playwright Checks</span>
+      <div class="hero-topline"><span>INDEPENDENT BUILDER · INDIA</span><span class="availability"><i></i> OPEN TO INTERNSHIPS</span></div>
+      <div class="hero-copy">
+        <p class="hero-eyebrow">Developer / Designer / Curious mind</p>
+        <h1 class="hero-title">I make<br>complex things<br><span class="gradient-text">make sense.</span></h1>
+        <div class="hero-bottomline">
+          <p class="hero-subtitle">I&apos;m Abyakta Prakash Pradhan — a CS student building thoughtful software at the intersection of the web, AI, and the people who use them.</p>
+          <a class="hero-scroll" href="#projects"><span>SCROLL TO EXPLORE</span><b aria-hidden="true">↓</b></a>
         </div>
       </div>
+      <div class="hero-art" aria-label="Abstract portrait of the portfolio owner">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-disc"><span>AP</span><i>AI × HUMAN<br>IDEAS INTO INTERFACES</i></div>
+        <span class="art-coordinate coordinate-top">21°08&apos; N<br>82°44&apos; E</span><span class="art-coordinate coordinate-bottom">NST / ADYPU<br>PUNE, INDIA</span>
+        <label class="accent-picker"><span>COLOR STUDY</span><input id="hue-wheel" type="color" value="#f15b3b" aria-label="Change portfolio accent color"></label>
+      </div>
+      <div class="hero-footer"><span>SCROLL A LITTLE. STAY A WHILE.</span><span>© MMXXVI</span></div>
     </section>
 
     <main id="main-content">
       <!-- 1. About Me -->
       <section class="section" id="about">
         <div class="section-label">01 / Overview</div>
-        <h2 class="section-title">1. About Me</h2>
+        <h2 class="section-title">A little about me</h2>
         <div class="glass-card reveal">
           <div class="about-layout">
             <div class="avatar-frame">
@@ -148,7 +86,7 @@
       <!-- 2. Skills -->
       <section class="section" id="skills">
         <div class="section-label">02 / Capabilities</div>
-        <h2 class="section-title">2. Skills</h2>
+        <h2 class="section-title">Tools I reach for</h2>
         <p class="section-desc">Each skill links directly to verifying code, configuration, or pull requests on GitHub.</p>
 
         <div class="skills-grid stagger">
@@ -187,7 +125,7 @@
       <!-- 3. S&AI Open-Source Contributions -->
       <section class="section" id="contributions">
         <div class="section-label">03 / Open Source</div>
-        <h2 class="section-title">3. S&amp;AI Open-Source Contributions</h2>
+        <h2 class="section-title">Good work, shared</h2>
         <p class="section-desc">
           Repository: <a href="https://github.com/S-AI-Projects/JavaScript30">S-AI-Projects/JavaScript30</a> ·
           Author: <a href="https://github.com/S-AI-Projects/JavaScript30/pulls?q=is%3Apr+author%3Amonster2005mac-dex">monster2005mac-dex</a>
@@ -347,7 +285,7 @@
       <!-- 4. Projects -->
       <section class="section" id="projects">
         <div class="section-label">04 / Engineering</div>
-        <h2 class="section-title">4. Featured Technical Projects</h2>
+        <h2 class="section-title">Selected work</h2>
         <p class="section-desc">Production web platforms, cross-platform monorepos, and interactive AI/ML developer labs.</p>
 
         <div class="projects-featured stagger">
@@ -621,7 +559,7 @@
       <!-- 5. Education & Achievements -->
       <section class="section" id="education">
         <div class="section-label">05 / Credentials</div>
-        <h2 class="section-title">5. Education and Achievements</h2>
+        <h2 class="section-title">The path so far</h2>
 
         <div class="glass-card education-block reveal">
           <h3>Education</h3>
@@ -636,7 +574,7 @@
 
         <div class="achievement-list stagger">
           <div class="glass-card achievement-card reveal">
-            <div class="achievement-icon">🥇</div>
+            <div class="achievement-icon" aria-hidden="true">01</div>
             <div>
               <span class="year">Nov 2026 · Rank 15 / 1,537 Teams</span>
               <h4>CodeNexus India 2026 — National Finalist (15th Rank)</h4>
@@ -646,7 +584,7 @@
           </div>
 
           <div class="glass-card achievement-card reveal">
-            <div class="achievement-icon">🏆</div>
+            <div class="achievement-icon" aria-hidden="true">02</div>
             <div>
               <span class="year">2026</span>
               <h4>Omnikon National Hackathon — Round 2 Qualifier (CyberTech Track)</h4>
@@ -655,7 +593,7 @@
           </div>
 
           <div class="glass-card achievement-card reveal">
-            <div class="achievement-icon">⚡</div>
+            <div class="achievement-icon" aria-hidden="true">03</div>
             <div>
               <span class="year">2026</span>
               <h4>S&amp;AI Open-Source Contributor — 10 Verified Pull Requests</h4>
@@ -664,7 +602,7 @@
           </div>
 
           <div class="glass-card achievement-card reveal">
-            <div class="achievement-icon">🚀</div>
+            <div class="achievement-icon" aria-hidden="true">04</div>
             <div>
               <span class="year">2026</span>
               <h4>BrandGuard Full-Stack Production Deployment</h4>
@@ -673,7 +611,7 @@
           </div>
 
           <div class="glass-card achievement-card reveal">
-            <div class="achievement-icon">🎃</div>
+            <div class="achievement-icon" aria-hidden="true">05</div>
             <div>
               <span class="year">Oct 24–25, 2026</span>
               <h4>Hacktoberfest '26 — MLH + DEV · NST × ADYPU</h4>
@@ -683,7 +621,7 @@
           </div>
 
           <div class="glass-card achievement-card reveal">
-            <div class="achievement-icon">⚔️</div>
+            <div class="achievement-icon" aria-hidden="true">06</div>
             <div>
               <span class="year">2026</span>
               <h4>CodeTitans India 2026 — National Hackathon</h4>
@@ -693,7 +631,7 @@
           </div>
 
           <div class="glass-card achievement-card reveal">
-            <div class="achievement-icon">🌐</div>
+            <div class="achievement-icon" aria-hidden="true">07</div>
             <div>
               <span class="year">2026</span>
               <h4>HackNowa Global Hackathon 2026</h4>
@@ -707,7 +645,7 @@
       <!-- 6. Contact -->
       <section class="section" id="contact">
         <div class="section-label">06 / Connect</div>
-        <h2 class="section-title">6. Contact</h2>
+        <h2 class="section-title">Have something in mind?</h2>
         <p class="section-desc">Open to Software Engineering and AI/ML Engineering internship opportunities.</p>
 
         <div class="contact-grid stagger">
@@ -764,15 +702,6 @@
     </div>
   </div>
 
-  <!-- Three.js, Post-Processing & Application Scripts -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
-  <script src="three-scene.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

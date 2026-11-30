@@ -237,7 +237,8 @@
 
   if (hueWheel) {
     hueWheel.addEventListener('input', () => {
-      if (window.Portfolio3D) window.Portfolio3D.setAccentColor(hueWheel.value);
+      document.documentElement.style.setProperty('--accent', hueWheel.value);
+      document.documentElement.style.setProperty('--accent-soft', `color-mix(in srgb, ${hueWheel.value} 20%, white)`);
     });
   }
 

@@ -5,28 +5,31 @@
 
 /* ── 0. Custom Properties ───────────────────────────────────── */
 :root {
-  /* Core palette — Deep Obsidian & Liquid Titanium */
-  --bg-void:      #06070a;
+  /* Core palette — Carbon Obsidian & Graphite */
+  --bg-void:      #050608;
   --bg-deep:      #0b0e14;
-  --bg-card:      rgba(14, 18, 26, 0.62);
-  --bg-card-hover:rgba(20, 26, 38, 0.78);
-  --glass-border: rgba(148, 163, 184, 0.14);
+  --bg-card:      rgba(13, 17, 23, 0.72);
+  --bg-card-hover:rgba(19, 25, 34, 0.86);
+  --glass-border: rgba(148, 163, 184, 0.16);
   --glass-glow:   rgba(56, 189, 248, 0.08);
 
-  /* Accent ramp — Electric Cyan, Luminous Teal & Champagne Gold */
+  /* Single Primary Accent — Electric Cyan (9.8:1 on --bg-void) */
   --accent:       #38bdf8;
   --accent-light: #7dd3fc;
-  --accent-glow:  rgba(56, 189, 248, 0.32);
-  --emerald:      #2dd4bf;
-  --emerald-glow: rgba(45, 212, 191, 0.25);
-  --cyan:         #67e8f9;
+  --accent-ink:   #050608;
+  --accent-glow:  rgba(56, 189, 248, 0.28);
+
+  /* Semantic-only Status Tokens */
+  --emerald:      #34d399;
+  --emerald-glow: rgba(52, 211, 153, 0.22);
+  --cyan:         #7dd3fc;
   --amber:        #fbbf24;
   --rose:         #fb7185;
 
-  /* Text — High-contrast obsidian slate */
+  /* Text — WCAG AA+ on Carbon Obsidian */
   --text-primary:    #f8fafc;
-  --text-secondary:  rgba(226, 232, 240, 0.74);
-  --text-muted:      rgba(148, 163, 184, 0.68);
+  --text-secondary:  #cbd5e1;
+  --text-muted:      #94a3b8;
 
   /* Typography */
   --font-display: 'Space Grotesk', system-ui, sans-serif;
@@ -91,7 +94,7 @@ code {
 
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-ink);
 }
 
 img { max-width: 100%; display: block; }
@@ -102,7 +105,7 @@ img { max-width: 100%; display: block; }
   top: -100%;
   left: 1rem;
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-ink);
   padding: 0.5em 1em;
   border-radius: 0 0 0.5rem 0.5rem;
   z-index: 10000;
@@ -362,7 +365,7 @@ img { max-width: 100%; display: block; }
   animation: fadeInUp 0.9s 0.4s both;
 }
 .hero-title .gradient-text {
-  background: linear-gradient(135deg, #f8fafc 0%, var(--accent-light) 45%, var(--emerald) 80%, var(--amber) 100%);
+  background: linear-gradient(135deg, #f8fafc 0%, var(--accent-light) 55%, var(--accent) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -402,14 +405,14 @@ img { max-width: 100%; display: block; }
 .btn:active { transform: scale(0.97); }
 
 .btn-primary {
-  background: linear-gradient(135deg, #0284c7, #0ea5e9, #2dd4bf);
-  color: #041018;
+  background: linear-gradient(135deg, #7dd3fc, #38bdf8);
+  color: var(--accent-ink);
   box-shadow: 0 4px 22px var(--accent-glow);
 }
 .btn-primary:hover {
   box-shadow: 0 6px 32px var(--accent-glow);
   transform: translateY(-2px);
-  color: #041018;
+  color: var(--accent-ink);
 }
 
 .btn-glass {
@@ -548,7 +551,7 @@ img { max-width: 100%; display: block; }
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--emerald);
+  color: var(--accent-light);
   margin-bottom: 1rem;
   display: flex;
   align-items: center;
@@ -723,7 +726,7 @@ img { max-width: 100%; display: block; }
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--emerald);
+  color: var(--accent-light);
   margin-bottom: 0.35rem;
 }
 .project-highlights {
@@ -737,9 +740,9 @@ img { max-width: 100%; display: block; }
   font-size: 0.66rem;
   padding: 0.22em 0.65em;
   border-radius: 999px;
-  background: rgba(45, 212, 191, 0.1);
-  border: 1px solid rgba(45, 212, 191, 0.24);
-  color: var(--emerald);
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  color: var(--accent-light);
 }
 .project-details-grid {
   display: grid;
@@ -1236,7 +1239,7 @@ body.orbit-mode .site-frame {
   font-size: 0.7rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--emerald);
+  color: var(--accent-light);
   margin-bottom: 0.4rem;
 }
 .modal-dialog h3 {

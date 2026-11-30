@@ -62,7 +62,7 @@
 
   /* ── Scene & Camera ──────────────────────────────────────── */
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x06070a, 0.055);
+  scene.fog = new THREE.FogExp2(0x050608, 0.055);
 
   const camera = new THREE.PerspectiveCamera(
     55,
@@ -108,8 +108,8 @@
 
   const envPanels = [
     { pos: [5, 3, -5], size: [4, 4], color: 0x38bdf8 },
-    { pos: [-5, 2, 3], size: [3, 3], color: 0x2dd4bf },
-    { pos: [0, -4, 5], size: [5, 2], color: 0xfbbf24 },
+    { pos: [-5, 2, 3], size: [3, 3], color: 0x7dd3fc },
+    { pos: [0, -4, 5], size: [5, 2], color: 0x0284c7 },
   ];
   const createdEnvMeshes = envPanels.map((p) => {
     const mesh = new THREE.Mesh(
@@ -462,10 +462,10 @@
 
   /* ── Section-Aware Palette Stops ─────────────────────────── */
   const paletteStops = [
-    { c1: new THREE.Color(0x0ea5e9), c2: new THREE.Color(0x38bdf8), c3: new THREE.Color(0x2dd4bf) },
-    { c1: new THREE.Color(0x0284c7), c2: new THREE.Color(0x2dd4bf), c3: new THREE.Color(0x67e8f9) },
-    { c1: new THREE.Color(0x0ea5e9), c2: new THREE.Color(0x2dd4bf), c3: new THREE.Color(0xfbbf24) },
-    { c1: new THREE.Color(0x38bdf8), c2: new THREE.Color(0xfbbf24), c3: new THREE.Color(0x2dd4bf) },
+    { c1: new THREE.Color(0x0284c7), c2: new THREE.Color(0x38bdf8), c3: new THREE.Color(0x7dd3fc) },
+    { c1: new THREE.Color(0x0369a1), c2: new THREE.Color(0x38bdf8), c3: new THREE.Color(0xbae6fd) },
+    { c1: new THREE.Color(0x0ea5e9), c2: new THREE.Color(0x7dd3fc), c3: new THREE.Color(0x38bdf8) },
+    { c1: new THREE.Color(0x0284c7), c2: new THREE.Color(0x38bdf8), c3: new THREE.Color(0xe0f2fe) },
   ];
   const lerpColor = new THREE.Color();
 

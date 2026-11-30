@@ -106,9 +106,9 @@
       if (header) {
         header.classList.toggle('scrolled', scrollTop > 50);
         if (scrollTop > lastScroll && scrollTop > 300) {
-          header.style.transform = 'translateY(-100%)';
+          header.style.transform = 'translateX(-50%) translateY(-130%)';
         } else {
-          header.style.transform = 'translateY(0)';
+          header.style.transform = 'translateX(-50%) translateY(0)';
         }
         lastScroll = scrollTop;
       }

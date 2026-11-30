@@ -1,373 +1,233 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Abyakta – 4D Portfolio</title>
-<style>
-  @property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
-  :root{--bg:#05040b;--card:rgba(16,14,34,.9);--card2:rgba(30,20,66,.92);--line:rgba(160,140,255,.2);--text:#f4f3fa;--mute:#aeadc9;--accent:#c4a2ff;--cyan:#38e8ff;--pink:#ff5ec8;--violet:#8a63ff}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.5;overflow-x:hidden}
-  #bg{position:fixed;inset:0;z-index:-2;width:100%;height:100%}
-  .aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
-    radial-gradient(700px 500px at 12% 8%,rgba(138,99,255,.28),transparent 60%),
-    radial-gradient(600px 500px at 90% 30%,rgba(255,94,200,.16),transparent 60%),
-    radial-gradient(700px 600px at 50% 105%,rgba(56,232,255,.14),transparent 60%);animation:drift 14s ease-in-out infinite alternate}
-  @keyframes drift{to{transform:translate3d(-2%,2%,0) scale(1.06)}}
-  #glow{position:fixed;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(138,99,255,.22),transparent 65%);mix-blend-mode:screen;left:-999px;top:-999px}
-  .wrap{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:0 24px;perspective:1500px}
-
-  nav{position:sticky;top:16px;z-index:10;margin-top:16px;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:rgba(14,12,30,.8);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
-  .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px}
-  .dot{width:32px;height:32px;border-radius:50%;background:conic-gradient(from var(--ang),var(--cyan),var(--violet),var(--pink),var(--cyan));animation:spin 4s linear infinite;display:grid;place-items:center;font-size:14px;color:#fff}
-  @keyframes spin{to{--ang:360deg}}
-  nav ul{display:flex;gap:26px;list-style:none}
-  nav a{color:var(--mute);text-decoration:none;font-size:15px;transition:.2s}
-  nav a:hover{color:#fff;text-shadow:0 0 12px var(--violet)}
-
-  .hero{margin-top:24px;padding:56px 64px;border-radius:34px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;transform-style:preserve-3d}
-  .hero-text{transform-style:preserve-3d;transition:transform .2s ease-out;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))}
-  .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--mute);font-size:14px;background:rgba(10,8,24,.6);transform:translateZ(30px)}
-  .badge i{width:10px;height:10px;border-radius:50%;background:#4ade80;box-shadow:0 0 14px #4ade80;animation:pulse 1.8s infinite}
-  @keyframes pulse{50%{transform:scale(1.5);opacity:.6}}
-  .hello{margin-top:30px;font-size:42px;font-weight:700;color:var(--accent);transform:translateZ(50px);text-shadow:0 0 30px rgba(138,99,255,.7)}
-  h1{font-size:84px;line-height:1.02;font-weight:300;transform:translateZ(90px)}
-  h1 b{font-weight:800;background:linear-gradient(100deg,#fff 10%,var(--cyan) 40%,var(--pink) 80%);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;filter:drop-shadow(0 6px 0 rgba(90,50,200,.55)) drop-shadow(0 18px 24px rgba(120,60,255,.45))}
-  @keyframes shine{to{background-position:200% 0}}
-  .role{margin-top:14px;font-size:26px;font-weight:600;color:var(--accent);transform:translateZ(60px);min-height:1.5em}
-  .role::after{content:"|";animation:blink 1s steps(1) infinite;color:var(--cyan)}
-  @keyframes blink{50%{opacity:0}}
-  .intro{margin-top:18px;max-width:600px;font-size:19px;transform:translateZ(40px)}
-  .btns,.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;transform:translateZ(50px)}
-  .links{margin-top:20px}
-  .btn{padding:14px 26px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--text);font-size:16px;background:rgba(10,8,24,.55);transition:transform .2s,box-shadow .2s}
-  .btn:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(138,99,255,.5)}
-  .btn.primary{background:linear-gradient(120deg,#fff,#e5d8ff);color:#120c2a;font-weight:600;border:none}
-  .pill{padding:8px 16px;border:1px solid var(--line);border-radius:999px;color:var(--text);text-decoration:none;font-size:14px;background:rgba(10,8,24,.55);transition:.2s}
-  .pill:hover{background:rgba(138,99,255,.3);transform:translateY(-2px)}
-  #hero3d{flex:none;width:440px;height:440px;cursor:grab;touch-action:none;position:relative}
-  #hero3d canvas{width:100%!important;height:100%!important;display:block}
-  #hero3d small{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.2em;color:var(--mute);text-transform:uppercase;pointer-events:none}
-
-  section{margin-top:120px}
-  .eyebrow{color:var(--cyan);font-size:14px;letter-spacing:.14em;text-transform:uppercase}
-  h2{font-size:52px;font-weight:800;letter-spacing:-.02em;margin:4px 0 30px;text-shadow:0 4px 0 rgba(90,50,200,.5),0 16px 34px rgba(110,60,255,.35)}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;transform-style:preserve-3d}
-  .card{position:relative;padding:34px;border-radius:26px;background:var(--card);transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s;will-change:transform;box-shadow:0 20px 50px rgba(0,0,0,.5)}
-  .card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ang),transparent 0 55%,var(--cyan),var(--violet),var(--pink),transparent 95%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:spin 6s linear infinite;pointer-events:none}
-  .card:hover{box-shadow:0 36px 80px rgba(120,70,255,.45)}
-  .card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(196,162,255,.2),transparent 60%);pointer-events:none}
-  .card>*{transform:translateZ(36px)}
-  .card.feat{grid-column:1/-1;background:var(--card2)}
-  .year{display:inline-block;padding:3px 12px;border-radius:999px;background:rgba(0,0,0,.45);font-size:13px;color:var(--mute)}
-  .card h3{font-size:30px;margin:14px 0 8px}
-  .card p{color:var(--mute);font-size:17px}
-  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-  .tags span{padding:5px 14px;border-radius:999px;background:rgba(138,99,255,.18);border:1px solid rgba(138,99,255,.3);font-size:14px}
-
-  .skills{display:flex;gap:16px;flex-wrap:wrap;perspective:900px}
-  .skills span{padding:15px 28px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,rgba(40,28,90,.95),rgba(16,14,34,.95));font-size:18px;font-weight:600;transition:transform .3s,box-shadow .3s;box-shadow:0 7px 0 rgba(80,50,170,.7),0 18px 28px rgba(0,0,0,.5);animation:bob 4s ease-in-out infinite}
-  .skills span:nth-child(2n){animation-delay:-1.3s}.skills span:nth-child(3n){animation-delay:-2.4s}
-  @keyframes bob{50%{transform:translateY(-6px)}}
-  .skills span:hover{animation:none;transform:translateY(-10px) rotateX(20deg) rotateY(-14deg) scale(1.06);box-shadow:0 16px 0 rgba(80,50,170,.7),0 34px 44px rgba(110,60,255,.5);background:linear-gradient(160deg,#5a3bd1,#2a1a6a)}
-
-  .item{position:relative;padding-left:32px;margin-top:22px}
-  .item::before{content:"";position:absolute;left:0;top:8px;width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 16px var(--cyan)}
-  .item .row{display:flex;justify-content:space-between;gap:12px}
-  .item h4{font-size:20px}
-  .item time{color:var(--mute);font-size:14px;white-space:nowrap}
-  .item p{color:var(--mute);margin-top:4px}
-  .label{color:var(--cyan);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
-  .facts{margin-top:18px}
-  .fact{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
-  .fact dt{color:var(--mute);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-  .fact dd{font-size:18px;word-break:break-word}
-  .fact a{color:var(--text);text-decoration-color:var(--violet)}
-  footer{margin:80px 0 40px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--mute);font-size:14px}
-
-  .reveal{opacity:0;transform:translateY(70px) rotateX(24deg) scale(.96);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
-  .reveal.in{opacity:1;transform:none}
-  @media(max-width:880px){
-    nav ul{gap:14px}.brand span:last-child{display:none}
-    .hero{flex-direction:column-reverse;padding:28px 8px;align-items:flex-start}
-    #hero3d{width:100%;height:320px}
-    h1{font-size:52px}.hello{font-size:32px}
-    .grid{grid-template-columns:1fr}h2{font-size:36px}.fact{grid-template-columns:1fr;gap:4px}
-  }
-  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.card,.skills span,.aurora,.dot,.card::before,h1 b{animation:none;transition:none}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abyakta Prakash Pradhan — S&amp;AI Project Portfolio</title>
 </head>
 <body>
-<canvas id="bg"></canvas>
-<div class="aurora"></div>
-<div id="glow"></div>
-
-<div class="wrap">
-  <nav>
-    <div class="brand"><span class="dot">A</span><span>Abyakta</span></div>
-    <ul>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#journey">Journey</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-
-  <header class="hero reveal" id="hero">
-    <div class="hero-text" id="heroText">
-      <span class="badge"><i></i>Open to internships</span>
-      <div class="hello">Hello everyone! 〰</div>
-      <h1>I'm <b>Abyakta</b></h1>
-      <div class="role" id="role">B.Tech Student And Developer</div>
-      <p class="intro">A computer science student at Newton School of Technology who turns ideas into working apps. I build in Python, Kotlin and JavaScript, etc.</p>
-      <div class="btns">
-        <a class="btn primary" href="#work">View my work</a>
-        <a class="btn" href="#contact">Get in touch</a>
-      </div>
-      <div class="links">
-        <a class="pill" href="https://github.com/monster2005mac-dex" target="_blank" rel="noopener">GitHub ↗</a>
-        <a class="pill" href="https://www.linkedin.com/in/abyakta-prakash-pradhan-36a303422/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="pill" href="https://x.com/monster_2025" target="_blank" rel="noopener">X ↗</a>
-      </div>
-    </div>
-    <div id="hero3d" title="Drag to rotate"><small>Rotating in 4D · drag me</small></div>
+  <header>
+    <h1>Abyakta Prakash Pradhan</h1>
+    <p>B.Tech Computer Science (AI &amp; ML) · Newton School of Technology · GitHub: <a href="https://github.com/monster2005mac-dex">monster2005mac-dex</a></p>
+    <nav aria-label="Primary navigation">
+      <ul>
+        <li><a href="#about">1. About Me</a></li>
+        <li><a href="#skills">2. Skills</a></li>
+        <li><a href="#contributions">3. S&amp;AI Open-Source Contributions</a></li>
+        <li><a href="#projects">4. Projects</a></li>
+        <li><a href="#education">5. Education and Achievements</a></li>
+        <li><a href="#contact">6. Contact</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <section id="work">
-    <div class="eyebrow">Selected work</div>
-    <h2>Projects</h2>
-    <div class="grid">
-      <article class="card feat reveal">
-        <span class="year">2026</span>
-        <h3>Deepfake Detection</h3>
-        <p>Hackathon entry for the Omnikon National Hackathon 2026 (CyberTech track). Flags manipulated video and images, built in phases from idea to final demo.</p>
-        <div class="tags"><span>Python</span><span>Machine learning</span><span>Computer vision</span></div>
+  <main>
+    <section id="about">
+      <h2>1. About Me</h2>
+      <p>
+        I am a first-year undergraduate pursuing a B.Tech in Computer Science (AI &amp; ML) at Newton School of Technology (Class of 2030). My technical focus centers on full-stack web engineering, applied AI/ML developer tooling, and automated browser regression and accessibility testing. During the S&amp;AI course, I authored ten verified pull requests (R57-T011 through R57-T020) to the <a href="https://github.com/S-AI-Projects/JavaScript30">S-AI-Projects/JavaScript30</a> repository, implementing WCAG-compliant keyboard navigation, reduced-motion controls, XSS-safe DOM rendering, and deterministic Playwright test suites. I am seeking Software Engineering or AI/ML Engineering internship roles where I can contribute to reliable, well-tested production systems.
+      </p>
+    </section>
+
+    <section id="skills">
+      <h2>2. Skills</h2>
+
+      <h3>Programming Languages</h3>
+      <ul>
+        <li><a href="https://github.com/S-AI-Projects/JavaScript30/pull/58">JavaScript (ES6+) — S&amp;AI PR #58 (Reduce &amp; XSS-safe DOM)</a></li>
+        <li><a href="https://github.com/monster2005mac-dex/College-Timetable-Web/tree/main/web">TypeScript — College Timetable Web App</a></li>
+        <li><a href="https://github.com/monster2005mac-dex/College-Timetable-Web/tree/main/android">Kotlin — College Timetable Android App</a></li>
+        <li><a href="https://github.com/S-AI-Projects/JavaScript30/pull/52">HTML5 &amp; CSS3 — S&amp;AI PR #52 (Responsive 360px/1280px CSS)</a></li>
+      </ul>
+
+      <h3>Frameworks, Libraries &amp; Backends</h3>
+      <ul>
+        <li><a href="https://github.com/monster2005mac-dex/College-Timetable-Web/tree/main/web">Next.js &amp; Tailwind CSS — College Timetable Web Frontend</a></li>
+        <li><a href="https://github.com/monster2005mac-dex/brandguard/blob/main/firestore.rules">Firebase (Auth &amp; Firestore) — BrandGuard Rules &amp; Auth</a></li>
+        <li><a href="https://github.com/monster2005mac-dex/brandguard/blob/main/package.json">Node.js — BrandGuard CLI &amp; Verification Scripts</a></li>
+        <li><a href="https://github.com/monster2005mac-dex/College-Timetable-Web/blob/main/android/build.gradle.kts">Gradle Kotlin DSL — College Timetable Android Build</a></li>
+      </ul>
+
+      <h3>Testing, Accessibility &amp; DevOps</h3>
+      <ul>
+        <li><a href="https://github.com/S-AI-Projects/JavaScript30/pull/60">Playwright (E2E &amp; Regression) — S&amp;AI PR #60</a></li>
+        <li><a href="https://github.com/S-AI-Projects/JavaScript30/pull/59">Web Accessibility (WCAG) — S&amp;AI PR #59</a></li>
+        <li><a href="https://github.com/S-AI-Projects/JavaScript30/pulls?q=is%3Apr+author%3Amonster2005mac-dex">Git &amp; GitHub PR Workflows — 10 S&amp;AI Pull Requests</a></li>
+        <li><a href="https://github.com/monster2005mac-dex/brandguard/blob/main/vercel.json">Vercel &amp; Serverless APIs — BrandGuard Deployment Config</a></li>
+      </ul>
+    </section>
+
+    <section id="contributions">
+      <h2>3. S&amp;AI Open-Source Contributions</h2>
+      <p>
+        Repository: <a href="https://github.com/S-AI-Projects/JavaScript30">S-AI-Projects/JavaScript30</a> |
+        Author: <a href="https://github.com/S-AI-Projects/JavaScript30/pulls?q=is%3Apr+author%3Amonster2005mac-dex">monster2005mac-dex</a>
+      </p>
+
+      <article>
+        <h3>R57-T020 (PR #60): 26 – Stripe Follow Along Nav</h3>
+        <p><a href="https://github.com/S-AI-Projects/JavaScript30/pull/60">https://github.com/S-AI-Projects/JavaScript30/pull/60</a></p>
+        <p><strong>Code Modifications:</strong> Updated <code>26 - Stripe Follow Along Nav/index-START.html</code> with dynamic <code>getBoundingClientRect()</code> dropdown sizing/translation, two-phase <code>trigger-enter</code> / <code>trigger-enter-active</code> timing, and <code>focusin</code>/<code>focusout</code> keyboard bindings. Added <code>tests/course/r57-t020.mjs</code> (8/8 checks) and <code>work/R57-T020/</code> evidence.</p>
+        <p><strong>Technical Rationale:</strong> Dropdown menus regress silently when leave cleanup or keyboard focus handlers are omitted; adding a deliberate mutation check proves the Playwright suite catches real UI regressions.</p>
       </article>
-      <article class="card reveal">
-        <span class="year">2026</span>
-        <h3>Tilth</h3>
-        <p>A website where you pick a crop, upload photos of your soil, and get a texture and condition read-out with a suitability verdict for that crop.</p>
-        <div class="tags"><span>Web</span><span>Image analysis</span></div>
+
+      <article>
+        <h3>R57-T019 (PR #59): 16 – Mouse Move Shadow</h3>
+        <p><a href="https://github.com/S-AI-Projects/JavaScript30/pull/59">https://github.com/S-AI-Projects/JavaScript30/pull/59</a></p>
+        <p><strong>Code Modifications:</strong> Added CSS <code>@media (prefers-reduced-motion: reduce)</code> rules, runtime <code>matchMedia</code> gating in <code>shadow()</code>, fluid <code>clamp(2.5rem, 8vw, 100px)</code> sizing, and <code>h1:focus-visible</code> outlines in <code>16 - Mouse Move Shadow/index-START.html</code>, verified by <code>tests/course/r57-t019.mjs</code> (9/9 checks).</p>
+        <p><strong>Technical Rationale:</strong> Prevents vestibular discomfort and inline-style thrashing for reduced-motion users while eliminating horizontal overflow at 360px and 1280px viewports.</p>
       </article>
-      <article class="card reveal">
-        <span class="year">2026</span>
-        <h3>Natsumi Chat</h3>
-        <p>Android companion chat app with an AI character. Talks to a hosted Llama model, falls back to a second API, then to an on-device reply engine when offline.</p>
-        <div class="tags"><span>Android</span><span>Kotlin</span><span>LLM APIs</span></div>
+
+      <article>
+        <h3>R57-T018 (PR #58): 18 – Adding Up Times with Reduce</h3>
+        <p><a href="https://github.com/S-AI-Projects/JavaScript30/pull/58">https://github.com/S-AI-Projects/JavaScript30/pull/58</a></p>
+        <p><strong>Code Modifications:</strong> Implemented <code>Array.prototype.reduce</code> duration summation, sticky <code>#total-time-display</code> banner, and strict <code>textContent</code> rendering for custom video inputs in <code>18 - Adding Up Times with Reduce/index-START.html</code>, verified by <code>tests/course/r57-t018.mjs</code> (7/7 checks).</p>
+        <p><strong>Technical Rationale:</strong> Enforcing <code>textContent</code> neutralizes injected <code>&lt;script&gt;</code> and <code>&lt;img onerror=...&gt;</code> DOM XSS payloads as literal text while keeping aggregate duration totals accurate.</p>
       </article>
-    </div>
-  </section>
 
-  <section id="skills">
-    <div class="eyebrow">Toolbox</div>
-    <h2>Skills</h2>
-    <div class="skills reveal">
-      <span>Python</span><span>Kotlin</span><span>JavaScript</span><span>Git</span><span>HTML</span><span>CSS</span><span>Java</span><span>Swift</span><span>C</span><span>C++</span>
-    </div>
-  </section>
+      <article>
+        <h3>R57-T017 (PR #57): 21 – Geolocation</h3>
+        <p><a href="https://github.com/S-AI-Projects/JavaScript30/pull/57">https://github.com/S-AI-Projects/JavaScript30/pull/57</a></p>
+        <p><strong>Code Modifications:</strong> Implemented <code>navigator.geolocation.watchPosition</code> with null-safe speed/heading fallbacks and semantic <code>&lt;main class="compass-container"&gt;</code> in <code>21 - Geolocation/index-START.html</code>, walkthrough docs in <code>README.md</code>, and stubbed Playwright tests in <code>tests/course/r57-t017.mjs</code> (11/11 checks).</p>
+        <p><strong>Technical Rationale:</strong> Hardware sensors are non-deterministic in CI and can emit null values; null-safe guards prevent crashes while stubbed coordinates verify exact compass rotation (0° → 90° → 180°).</p>
+      </article>
 
-  <section id="journey">
-    <div class="eyebrow">Path so far</div>
-    <h2>Education and achievements</h2>
-    <div class="grid">
-      <div class="card reveal">
-        <div class="label">Education</div>
-        <div class="item">
-          <div class="row"><h4>Newton School of Technology</h4><time>2026 to present</time></div>
-          <p>B.Tech in Computer Science. Coursework in programming fundamentals, mathematics for problem solving and applied physics.</p>
-        </div>
-      </div>
-      <div class="card reveal">
-        <div class="label">Achievements</div>
-        <div class="item">
-          <div class="row"><h4>Omnikon National Hackathon</h4><time>2026</time></div>
-          <p>Participant, CyberTech track (deepfake detection). Till the 2nd Round.</p>
-        </div>
-        <div class="item">
-          <div class="row"><h4>Hackaoctober Fest 2026</h4><time>2026</time></div>
-          <p>Participate in Hackaoctober Fest 2026</p>
-        </div>
-      </div>
-    </div>
-  </section>
+      <article>
+        <h3>R57-T016 (PR #56): 27 – Click and Drag</h3>
+        <p><a href="https://github.com/S-AI-Projects/JavaScript30/pull/56">https://github.com/S-AI-Projects/JavaScript30/pull/56</a></p>
+        <p><strong>Code Modifications:</strong> Added mouse drag scrolling, feature detection with <code>#fallback-banner</code>, accessible <code>.prev-btn</code>/<code>.next-btn</code> controls, and <code>@supports</code> CSS progressive enhancement in <code>27 - Click and Drag/index-START.html</code>, verified by <code>tests/course/r57-t016.mjs</code> (11/11 checks).</p>
+        <p><strong>Technical Rationale:</strong> Pointer-only drag excludes keyboard users and fails silently when drag is disabled; explicit feature detection and button fallbacks ensure universal gallery navigation.</p>
+      </article>
 
-  <section id="contact">
-    <div class="eyebrow">Say hello</div>
-    <h2>About and contact</h2>
-    <div class="grid">
-      <div class="card reveal">
-        <div class="label">Quick facts</div>
-        <h3>A little about me</h3>
-        <dl class="facts">
-          <div class="fact"><dt>Name</dt><dd>Abyakta Prakash Pradhan</dd></div>
-          <div class="fact"><dt>Studying</dt><dd>B.Tech (AI &amp; ML)</dd></div>
-          <div class="fact"><dt>Languages</dt><dd>English, Hindi, Odia</dd></div>
-          <div class="fact"><dt>Interests</dt><dd>Hackathons, app building, problem solving</dd></div>
-          <div class="fact"><dt>Programming language</dt><dd>C, C++, Java, Kotlin, HTML, CSS, Javascript, Swift, Python</dd></div>
-        </dl>
-      </div>
-      <div class="card reveal" style="background:var(--card2)">
-        <div class="label">Contact</div>
-        <h3>Let's build something together</h3>
-        <p>Open to internships, projects and hackathon teams.</p>
-        <dl class="facts">
-          <div class="fact"><dt>Email</dt><dd><a href="mailto:abyakta2023@gmail.com">abyakta2023@gmail.com</a></dd></div>
-          <div class="fact"><dt>GitHub</dt><dd><a href="https://github.com/monster2005mac-dex" target="_blank" rel="noopener">github.com/monster2005mac-dex</a></dd></div>
-          <div class="fact"><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/abyakta-prakash-pradhan-36a303422/" target="_blank" rel="noopener">linkedin.com/in/abyakta-prakash-pradhan-36a303422</a></dd></div>
-          <div class="fact"><dt>X</dt><dd><a href="https://x.com/monster_2025" target="_blank" rel="noopener">x.com/monster_2025</a></dd></div>
-        </dl>
-        <div class="btns"><a class="btn primary" href="mailto:abyakta2023@gmail.com">Email me</a></div>
-      </div>
-    </div>
-  </section>
+      <article>
+        <h3>R57-T015 (PR #55): 15 – LocalStorage</h3>
+        <p><a href="https://github.com/S-AI-Projects/JavaScript30/pull/55">https://github.com/S-AI-Projects/JavaScript30/pull/55</a></p>
+        <p><strong>Code Modifications:</strong> Implemented <code>addItem()</code>, <code>populateList()</code>, <code>toggleDone()</code>, <code>localStorage</code> persistence, and empty-list fallback UI in <code>15 - LocalStorage/index-START.html</code>, plus dual-context fixture tests with favicon interception in <code>tests/course/r57-t015.mjs</code> (11/11 checks).</p>
+        <p><strong>Technical Rationale:</strong> Isolating browser contexts with deterministic local fixtures and offline request interception eliminates test flakiness across reloads.</p>
+      </article>
 
-  <footer><span>© 2026 Abyakta</span><span>Abyakta</span></footer>
-</div>
+      <article>
+        <h3>R57-T014 (PR #54): 03 – CSS Variables</h3>
+        <p><a href="https://github.com/S-AI-Projects/JavaScript30/pull/54">https://github.com/S-AI-Projects/JavaScript30/pull/54</a></p>
+        <p><strong>Code Modifications:</strong> Defined <code>:root</code> variables (<code>--base</code>, <code>--spacing</code>, <code>--blur</code>), encapsulated listener setup in <code>initCSSVariables()</code> using <code>AbortController</code>, and exposed <code>cleanupCSSVariables()</code> in <code>03 - CSS Variables/index-START.html</code>, verified by <code>tests/course/r57-t014.mjs</code> (10/10 checks).</p>
+        <p><strong>Technical Rationale:</strong> Prevents duplicate event handler accumulation and memory leaks across repeated mounts by enabling idempotent initialization and clean teardown.</p>
+      </article>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-(function(){
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var mx=0,my=0,cx=-999,cy=-999;
+      <article>
+        <h3>R57-T013 (PR #53): 12 – Key Sequence Detection</h3>
+        <p><a href="https://github.com/S-AI-Projects/JavaScript30/pull/53">https://github.com/S-AI-Projects/JavaScript30/pull/53</a></p>
+        <p><strong>Code Modifications:</strong> Added empty-state prompt, 6 visual key-slot indicators, <code>handleAssetError()</code> with <code>#fallback-banner</code>, and safe fallback celebration when <code>cornify_add</code> is absent in <code>12 - Key Sequence Detection/index-START.html</code>, verified by <code>tests/course/r57-t013.mjs</code> (11/11 checks).</p>
+        <p><strong>Technical Rationale:</strong> Prevents blank initial UI and uncaught <code>ReferenceError</code> exceptions when external scripts fail to load.</p>
+      </article>
 
-  /* ---------- DOM effects (work without Three.js) ---------- */
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
-  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+      <article>
+        <h3>R57-T012 (PR #52): 28 – Video Speed Controller</h3>
+        <p><a href="https://github.com/S-AI-Projects/JavaScript30/pull/52">https://github.com/S-AI-Projects/JavaScript30/pull/52</a></p>
+        <p><strong>Code Modifications:</strong> Updated <code>28 - Video Speed Controller/style.css</code> with fluid <code>.wrapper</code> sizing (<code>width: 95%; max-width: 850px</code>) and responsive video width (<code>calc(100% - 60px)</code>), plus scrubber logic in <code>index-START.html</code>, verified by <code>tests/course/r57-t012.mjs</code> (12/12 checks).</p>
+        <p><strong>Technical Rationale:</strong> Eliminates horizontal overflow (<code>scrollWidth &gt; 360</code>) and speed-bar clipping on mobile viewports while preserving side-by-side desktop layout.</p>
+      </article>
 
-  document.querySelectorAll('.card').forEach(function(c){
-    c.addEventListener('mousemove',function(e){
-      var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-      c.style.transform='perspective(1000px) rotateX('+((.5-y)*11)+'deg) rotateY('+((x-.5)*14)+'deg) translateZ(10px)';
-      c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');
-    });
-    c.addEventListener('mouseleave',function(){c.style.transform='';});
-  });
+      <article>
+        <h3>R57-T011 (PR #51): 17 – Sort Without Articles</h3>
+        <p><a href="https://github.com/S-AI-Projects/JavaScript30/pull/51">https://github.com/S-AI-Projects/JavaScript30/pull/51</a></p>
+        <p><strong>Code Modifications:</strong> Added off-screen <code>.skip-link</code> with visible focus styling (no positive <code>tabindex</code>) and article-stripping band sort logic in <code>17 - Sort Without Articles/index-START.html</code>, verified by <code>tests/course/r57-t011.mjs</code> (12/12 checks).</p>
+        <p><strong>Technical Rationale:</strong> Provides a reliable keyboard entrypoint and focus indicator to reach <code>#bands</code> without altering the visual list layout.</p>
+      </article>
+    </section>
 
-  var glow=document.getElementById('glow'),ht=document.getElementById('heroText');
-  addEventListener('mousemove',function(e){
-    mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;
-    glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';
-    if(!reduce){ht.style.setProperty('--ry',(mx*10)+'deg');ht.style.setProperty('--rx',(-my*8)+'deg');}
-  });
+    <section id="projects">
+      <h2>4. Featured Technical Projects</h2>
 
-  var words=['B.Tech Student And Developer','Hackathon Builder','AI & ML Enthusiast','App Maker'],wi=0,ci=0,del=false,roleEl=document.getElementById('role');
-  if(!reduce){(function type(){
-    var w=words[wi];ci+=del?-1:1;roleEl.textContent=w.slice(0,ci);
-    var d=del?35:75;
-    if(!del&&ci===w.length){del=true;d=1600;}
-    else if(del&&ci===0){del=false;wi=(wi+1)%words.length;d=300;}
-    setTimeout(type,d);
-  })();}
+      <article>
+        <h3>BrandGuard — Pre-Publication Brand Governance</h3>
+        <p><strong>Problem Statement:</strong> Creative and marketing teams lack a structured pre-publication workflow to validate copy against cited brand rules, resolve or dispute findings, and record versioned approvals with role-based access control.</p>
+        <p><strong>Solution Architecture:</strong> Multi-page client application (<code>index.html</code>, <code>review.html</code>, <code>workflow.html</code>, <code>rules.html</code>, <code>insights.html</code>) backed by Firebase Auth, workspace-scoped Firestore collections (<code>workspaces</code>, <code>brandRules</code>, <code>users</code>, <code>docs</code>) with strict <code>firestore.rules</code>, Vercel serverless APIs (<code>/api/approve</code>, <code>/api/invitations</code>), and an isolated local demo sandbox.</p>
+        <p><strong>Tech Stack:</strong> JavaScript (ES6+), HTML5, CSS3, Node.js 24.x, Firebase Auth &amp; Firestore, Vercel Serverless Functions.</p>
+        <p><strong>Individual Contribution:</strong> Sole author: built the Creator/Reviewer/Admin workflow, Firestore security rules, invitation-only workspace provisioning scripts, local demo isolation, and Vercel deployment.</p>
+        <p><strong>Links:</strong> <a href="https://github.com/monster2005mac-dex/brandguard">GitHub Repository &amp; Documentation</a> | <a href="https://brandguard-ruby.vercel.app/">Live Demo</a></p>
+      </article>
 
-  if(typeof THREE==='undefined')return; // page still works without the 4D scene
+      <article>
+        <h3>College Timetable — Web &amp; Android Scheduler</h3>
+        <p><strong>Problem Statement:</strong> Students frequently rely on static PDFs or scattered messages to track daily class schedules, room changes, and subject timings across desktop and mobile devices.</p>
+        <p><strong>Solution Architecture:</strong> Monorepo combining a Next.js App Router web client in <code>web/</code> with a native Gradle-based Kotlin Android application in <code>android/</code>.</p>
+        <p><strong>Tech Stack:</strong> TypeScript, Next.js, Tailwind CSS, PostCSS, pnpm, Kotlin, Gradle Kotlin DSL.</p>
+        <p><strong>Individual Contribution:</strong> Maintained the unified monorepo structure, configured the Next.js/Tailwind web frontend, managed <code>pnpm</code> lockfile and cleanup PRs (#2, #17), and integrated the Kotlin Android module.</p>
+        <p><strong>Links:</strong> <a href="https://github.com/monster2005mac-dex/College-Timetable-Web">GitHub Repository &amp; Documentation</a></p>
+      </article>
 
-  /* ---------- glow sprite ---------- */
-  var sc=document.createElement('canvas');sc.width=sc.height=64;
-  var sx=sc.getContext('2d'),g=sx.createRadialGradient(32,32,0,32,32,32);
-  g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,255,255,.8)');g.addColorStop(1,'rgba(255,255,255,0)');
-  sx.fillStyle=g;sx.fillRect(0,0,64,64);
-  var sprite=new THREE.CanvasTexture(sc);
+      <article>
+        <h3>SnAI — Token &amp; Embedding Lab</h3>
+        <p><strong>Problem Statement:</strong> Learners and engineers working with Large Language Models often treat tokenization and vector embeddings as black boxes, making it hard to debug token splits, vocabulary IDs, and semantic similarity.</p>
+        <p><strong>Solution Architecture:</strong> Zero-backend, client-side interactive developer workspace featuring a guided stepper UI for inspecting text tokenization, vocabulary mappings, and 3D word embedding spaces locally in the browser.</p>
+        <p><strong>Tech Stack:</strong> HTML5, CSS3, Vanilla JavaScript.</p>
+        <p><strong>Individual Contribution:</strong> Sole author: designed and built the complete client-side tokenization and embedding visualization interface.</p>
+        <p><strong>Links:</strong> <a href="https://github.com/monster2005mac-dex/LLM-Tokenizer-SnAI">GitHub Repository</a></p>
+      </article>
 
-  /* ---------- tesseract (4D hypercube projected to 3D) ---------- */
-  var C1=new THREE.Color(0x38e8ff),C2=new THREE.Color(0x8a63ff),C3=new THREE.Color(0xff5ec8),tmp=new THREE.Color();
-  function wColor(w){var t=(w+2)/4; if(t<.5){tmp.copy(C1).lerp(C2,t*2);}else{tmp.copy(C2).lerp(C3,(t-.5)*2);} return tmp;}
-  function makeTesseract(scale,lineOpacity,pointSize){
-    var V=[],E=[],i,b;
-    for(i=0;i<16;i++)V.push([i&1?1:-1,i&2?1:-1,i&4?1:-1,i&8?1:-1]);
-    for(i=0;i<16;i++)for(b=0;b<4;b++){var j=i^(1<<b);if(i<j)E.push([i,j]);}
-    var lg=new THREE.BufferGeometry();
-    lg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(E.length*6),3));
-    lg.setAttribute('color',new THREE.BufferAttribute(new Float32Array(E.length*6),3));
-    var lines=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:lineOpacity,blending:THREE.AdditiveBlending,depthWrite:false}));
-    var pg=new THREE.BufferGeometry();
-    pg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(16*3),3));
-    pg.setAttribute('color',new THREE.BufferAttribute(new Float32Array(16*3),3));
-    var pts=new THREE.Points(pg,new THREE.PointsMaterial({size:pointSize,map:sprite,vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
-    var grp=new THREE.Group();grp.add(lines,pts);
-    var P=new Array(16),W=new Array(16);
-    function rot(v,a,b2,ang){var c=Math.cos(ang),s=Math.sin(ang),x=v[a],y=v[b2];v[a]=x*c-y*s;v[b2]=x*s+y*c;}
-    grp.userData.update=function(t,speed){
-      var lp=lg.attributes.position.array,lc=lg.attributes.color.array,pp=pg.attributes.position.array,pc=pg.attributes.color.array,k,v,s,col;
-      for(k=0;k<16;k++){
-        v=V[k].slice();
-        rot(v,0,3,t*.7*speed);rot(v,1,3,t*.5*speed);rot(v,2,3,t*.3*speed);rot(v,0,1,t*.15*speed);
-        s=3.4/(3.4-v[3]); // 4D -> 3D perspective
-        P[k]=[v[0]*s*scale*.55,v[1]*s*scale*.55,v[2]*s*scale*.55];W[k]=v[3];
-        pp[k*3]=P[k][0];pp[k*3+1]=P[k][1];pp[k*3+2]=P[k][2];
-        col=wColor(v[3]);pc[k*3]=col.r;pc[k*3+1]=col.g;pc[k*3+2]=col.b;
-      }
-      for(k=0;k<E.length;k++){
-        var a=E[k][0],c2=E[k][1];
-        lp.set(P[a],k*6);lp.set(P[c2],k*6+3);
-        col=wColor(W[a]);lc[k*6]=col.r;lc[k*6+1]=col.g;lc[k*6+2]=col.b;
-        col=wColor(W[c2]);lc[k*6+3]=col.r;lc[k*6+4]=col.g;lc[k*6+5]=col.b;
-      }
-      lg.attributes.position.needsUpdate=true;lg.attributes.color.needsUpdate=true;
-      pg.attributes.position.needsUpdate=true;pg.attributes.color.needsUpdate=true;
-    };
-    return grp;
-  }
+      <h3>All Public GitHub Repositories (17)</h3>
+      <ul>
+        <li><a href="https://github.com/monster2005mac-dex/brandguard">brandguard</a> — Pre-publication brand governance platform (JavaScript, Firebase, Vercel)</li>
+        <li><a href="https://github.com/monster2005mac-dex/College-Timetable-Web">College-Timetable-Web</a> — Next.js + Tailwind web client and Kotlin Android monorepo</li>
+        <li><a href="https://github.com/monster2005mac-dex/College-Timetable">College-Timetable</a> — Native Android Application for College Timetable (Kotlin)</li>
+        <li><a href="https://github.com/monster2005mac-dex/LLM-Tokenizer-SnAI">LLM-Tokenizer-SnAI</a> — SnAI Token &amp; Embedding Lab (HTML/JS)</li>
+        <li><a href="https://github.com/monster2005mac-dex/perplexity-explorer">perplexity-explorer</a> — Hands-on Language Model Perplexity Lab (HTML/JS)</li>
+        <li><a href="https://github.com/monster2005mac-dex/LLM-Playground">LLM-Playground</a> — Browser LLM Playground (HTML/JS)</li>
+        <li><a href="https://github.com/monster2005mac-dex/robotic-interview_abyakta">robotic-interview_abyakta</a> — Obstacle Avoidance FSM Lab (HTML/JS)</li>
+        <li><a href="https://github.com/monster2005mac-dex/mini-google-1998">mini-google-1998</a> — Retro 1998 Mini Google search interface (HTML/CSS)</li>
+        <li><a href="https://github.com/monster2005mac-dex/veloce">veloce</a> — Grand tourer automotive showcase website (HTML/CSS)</li>
+        <li><a href="https://github.com/monster2005mac-dex/portfolio-abyakta">portfolio-abyakta</a> — Earlier Three.js portfolio website (HTML/Three.js)</li>
+        <li><a href="https://github.com/monster2005mac-dex/git-test">git-test</a> — Git workflow practice sandbox</li>
+        <li><a href="https://github.com/monster2005mac-dex/god">god</a> — Sandbox repository</li>
+        <li><a href="https://github.com/monster2005mac-dex/JavaScript30">JavaScript30 (Fork)</a> — Course fork used for PRs #51–#60</li>
+        <li><a href="https://github.com/monster2005mac-dex/sai-project-tracker">sai-project-tracker (Fork)</a> — Fork of the S&amp;AI project tracker (TypeScript)</li>
+        <li><a href="https://github.com/monster2005mac-dex/Bash-Oneliner">Bash-Oneliner (Fork)</a> — Reference collection of Bash one-liners</li>
+        <li><a href="https://github.com/monster2005mac-dex/machine-learning-repos">machine-learning-repos (Fork)</a> — Curated index of ML frameworks</li>
+        <li><a href="https://github.com/monster2005mac-dex/first-contributions">first-contributions (Fork)</a> — Open-source PR onboarding fork</li>
+      </ul>
+    </section>
 
-  /* ---------- background: star tunnel + giant faint tesseract ---------- */
-  var bgc=document.getElementById('bg');
-  var bg=new THREE.WebGLRenderer({canvas:bgc,antialias:true,alpha:true});
-  bg.setPixelRatio(Math.min(devicePixelRatio,2));
-  var bs=new THREE.Scene(),bcam=new THREE.PerspectiveCamera(65,1,.1,300);bcam.position.z=0;
-  var N=1400,sp=new Float32Array(N*3),scl=new Float32Array(N*3),i,cc=new THREE.Color();
-  for(i=0;i<N;i++){
-    var a=Math.random()*Math.PI*2,r=8+Math.random()*60;
-    sp[i*3]=Math.cos(a)*r;sp[i*3+1]=Math.sin(a)*r*.7;sp[i*3+2]=-Math.random()*200;
-    cc.setHSL(.5+Math.random()*.25,.9,.65);scl[i*3]=cc.r;scl[i*3+1]=cc.g;scl[i*3+2]=cc.b;
-  }
-  var sg=new THREE.BufferGeometry();
-  sg.setAttribute('position',new THREE.BufferAttribute(sp,3));sg.setAttribute('color',new THREE.BufferAttribute(scl,3));
-  bs.add(new THREE.Points(sg,new THREE.PointsMaterial({size:1.1,map:sprite,vertexColors:true,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false})));
-  var bigT=makeTesseract(26,.35,2.4);bigT.position.set(22,0,-60);bs.add(bigT);
-  function sizeBg(){bg.setSize(innerWidth,innerHeight,false);bcam.aspect=innerWidth/innerHeight;bcam.updateProjectionMatrix();}
-  sizeBg();addEventListener('resize',sizeBg);
+    <section id="education">
+      <h2>5. Education and Achievements</h2>
 
-  /* ---------- hero: nested counter-rotating tesseracts ---------- */
-  var host=document.getElementById('hero3d');
-  var hr=new THREE.WebGLRenderer({antialias:true,alpha:true});
-  hr.setPixelRatio(Math.min(devicePixelRatio,2));host.appendChild(hr.domElement);
-  var hs=new THREE.Scene(),hc=new THREE.PerspectiveCamera(45,1,.1,100);hc.position.z=9;
-  var heroG=new THREE.Group();hs.add(heroG);
-  var tOuter=makeTesseract(5.2,.9,.55),tInner=makeTesseract(2.6,.9,.4);
-  heroG.add(tOuter,tInner);
-  var core=new THREE.Sprite(new THREE.SpriteMaterial({map:sprite,color:0x8a63ff,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
-  core.scale.set(5,5,1);heroG.add(core);
-  function sizeHero(){var w=host.clientWidth,h=host.clientHeight;hr.setSize(w,h,false);hc.aspect=w/h;hc.updateProjectionMatrix();}
-  sizeHero();addEventListener('resize',sizeHero);
+      <h3>Education</h3>
+      <p>
+        <strong>B.Tech in Computer Science (AI &amp; ML)</strong> — Newton School of Technology (2026 – Expected May 2030)<br>
+        First-year undergraduate coursework in programming fundamentals, mathematics for problem solving, applied physics, and AI/ML foundations.
+      </p>
 
-  var drag=false,lx=0,ly=0;
-  host.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;ly=e.clientY;host.style.cursor='grabbing';host.setPointerCapture(e.pointerId);});
-  host.addEventListener('pointermove',function(e){if(!drag)return;heroG.rotation.y+=(e.clientX-lx)*.01;heroG.rotation.x+=(e.clientY-ly)*.01;lx=e.clientX;ly=e.clientY;});
-  host.addEventListener('pointerup',function(){drag=false;host.style.cursor='grab';});
+      <h3>Verified Achievements</h3>
+      <ul>
+        <li>
+          <strong>Omnikon National Hackathon — Round 2 Qualifier (CyberTech Track)</strong> (2026):
+          Advanced to Round 2 by building a deepfake and media forensic detection system.
+          <a href="https://github.com/monster2005mac-dex/portfolio-abyakta">Verification: Hackathon Record</a>
+        </li>
+        <li>
+          <strong>S&amp;AI Open-Source Contributor — 10 Verified Pull Requests</strong> (2026):
+          Submitted 10 Playwright-tested pull requests (R57-T011 through R57-T020) to S-AI-Projects/JavaScript30.
+          <a href="https://github.com/S-AI-Projects/JavaScript30/pulls?q=is%3Apr+author%3Amonster2005mac-dex">Verification: GitHub PR Records</a>
+        </li>
+        <li>
+          <strong>BrandGuard Full-Stack Production Deployment</strong> (2026):
+          Designed, tested, and deployed a full-stack brand governance application with Firebase Auth/Firestore and Vercel serverless APIs.
+          <a href="https://brandguard-ruby.vercel.app/">Verification: Live Vercel Deployment</a>
+        </li>
+      </ul>
+    </section>
 
-  var t=0,z0=0;
-  function loop(){
-    requestAnimationFrame(loop);
-    t+=reduce?0:.016;
-    var sy=scrollY,boost=1+Math.min(Math.abs(sy-z0),80)*.05;z0=sy;
-    // fly through the star tunnel, faster while scrolling
-    var p=sg.attributes.position.array;
-    for(var k=0;k<N;k++){p[k*3+2]+=(.35+boost*.25)*(reduce?0:1);if(p[k*3+2]>5)p[k*3+2]-=200;}
-    sg.attributes.position.needsUpdate=true;
-    bcam.rotation.y+=(-mx*.35-bcam.rotation.y)*.04;bcam.rotation.x+=(-my*.25-bcam.rotation.x)*.04;
-    bigT.userData.update(t,.8+boost*.2);
-    bigT.position.y=-sy*.012+8;bigT.rotation.y=t*.15+sy*.0015;
-    bg.render(bs,bcam);
+    <section id="contact">
+      <h2>6. Contact</h2>
+      <ul>
+        <li><strong>Professional Email:</strong> <a href="mailto:abyakta2023@gmail.com">abyakta2023@gmail.com</a></li>
+        <li><strong>GitHub (Course PR Account):</strong> <a href="https://github.com/monster2005mac-dex">https://github.com/monster2005mac-dex</a></li>
+        <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/abyakta-prakash-pradhan-36a303422/">https://www.linkedin.com/in/abyakta-prakash-pradhan-36a303422/</a></li>
+      </ul>
+    </section>
+  </main>
 
-    tOuter.userData.update(t,1);tInner.userData.update(-t*1.3,1.4);
-    if(!drag&&!reduce){heroG.rotation.y+=.004;heroG.rotation.x+=(my*.6-heroG.rotation.x)*.02;}
-    core.material.opacity=.55+Math.sin(t*2)*.15;
-    heroG.position.y=Math.sin(t*1.2)*.12;
-    hr.render(hs,hc);
-  }
-  loop();
-})();
-</script>
+  <footer>
+    <p>© 2026 Abyakta Prakash Pradhan · GitHub: <a href="https://github.com/monster2005mac-dex">monster2005mac-dex</a></p>
+  </footer>
 </body>
 </html>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#06070a"/>
+  <circle cx="32" cy="32" r="22" stroke="url(#g1)" stroke-width="2" stroke-dasharray="6 4"/>
+  <polygon points="32,12 49,22 49,42 32,52 15,42 15,22" stroke="url(#g2)" stroke-width="2.2" fill="rgba(56,189,248,0.12)"/>
+  <circle cx="32" cy="32" r="6" fill="#38bdf8"/>
+  <defs>
+    <linearGradient id="g1" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38bdf8"/>
+      <stop offset="0.5" stop-color="#2dd4bf"/>
+      <stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="15" y1="12" x2="49" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#2dd4bf"/>
+    </linearGradient>
+  </defs>
+</svg>

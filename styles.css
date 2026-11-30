@@ -1081,6 +1081,50 @@ img { max-width: 100%; display: block; }
   background: rgba(45, 212, 191, 0.12);
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+  border: 0;
+}
+
+.hue-control {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border-radius: 50%;
+  background: conic-gradient(#f43f5e, #fbbf24, #4ade80, #22d3ee, #6366f1, #d946ef, #f43f5e);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hue-control:hover {
+  transform: rotate(18deg) scale(1.08);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.3);
+}
+.hue-control input {
+  appearance: none;
+  width: 21px;
+  height: 21px;
+  padding: 0;
+  border: 2px solid rgba(11, 14, 20, 0.9);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  overflow: hidden;
+}
+.hue-control input::-webkit-color-swatch-wrapper { padding: 0; }
+.hue-control input::-webkit-color-swatch { border: 0; border-radius: 50%; }
+.hue-control input::-moz-color-swatch { border: 0; border-radius: 50%; }
+.hue-control:focus-within { outline: 2px solid var(--text-primary); outline-offset: 3px; }
+
 body.orbit-mode #webgl-bg {
   pointer-events: auto;
   cursor: grab;

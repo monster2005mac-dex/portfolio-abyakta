@@ -232,7 +232,14 @@
   const pulseBtn = document.getElementById('hud-pulse');
   const orbitBtn = document.getElementById('hud-orbit');
   const resetBtn = document.getElementById('hud-reset');
+  const hueWheel = document.getElementById('hue-wheel');
   let isOrbiting = false;
+
+  if (hueWheel) {
+    hueWheel.addEventListener('input', () => {
+      if (window.Portfolio3D) window.Portfolio3D.setAccentColor(hueWheel.value);
+    });
+  }
 
   if (pulseBtn) {
     pulseBtn.addEventListener('click', () => {
@@ -254,6 +261,8 @@
 
   if (resetBtn) {
     resetBtn.addEventListener('click', () => {
+      if (hueWheel) hueWheel.value = '#38bdf8';
+      if (window.Portfolio3D) window.Portfolio3D.resetAccentColor();
       isOrbiting = false;
       if (orbitBtn) {
         orbitBtn.classList.remove('active');

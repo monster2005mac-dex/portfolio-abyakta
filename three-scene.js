@@ -149,6 +149,8 @@
 
   /* ── Main Rig (Group) ────────────────────────────────────── */
   const rig = new THREE.Group();
+  rig.position.set(IS_MOBILE ? 2 : 3.05, -0.55, 0);
+  rig.scale.setScalar(IS_MOBILE ? 0.35 : 0.45);
   scene.add(rig);
 
   /* ── 1. Neural Core — Custom GLSL ShaderMaterial ─────────── */
@@ -218,10 +220,10 @@
 
       void main() {
         vNormal = normalize(normalMatrix * normal);
-        float noise = snoise(position * 2.0 + uTime * 0.3) * 0.12;
-        noise += snoise(position * 4.0 - uTime * 0.5) * 0.06;
-        float pulseWave = sin(position.y * 8.0 - uTime * 8.0) * 0.08 * uPulse;
-        vec3 displaced = position + normal * (noise + pulseWave + uPulse * 0.08);
+        float noise = snoise(position * 2.0 + uTime * 0.12) * 0.025;
+        noise += snoise(position * 4.0 - uTime * 0.2) * 0.01;
+        float pulseWave = sin(position.y * 8.0 - uTime * 4.0) * 0.035 * uPulse;
+        vec3 displaced = position + normal * (noise + pulseWave + uPulse * 0.025);
         vDisplacement = noise + pulseWave;
         vPosition = (modelViewMatrix * vec4(displaced, 1.0)).xyz;
         gl_Position = projectionMatrix * modelViewMatrix * vec4(displaced, 1.0);
@@ -296,19 +298,18 @@
   rig.add(halo);
 
   /* ── 2. Glass Shell — MeshPhysicalMaterial ────────────────── */
-  const shellGeo = new THREE.IcosahedronGeometry(1.15, 2);
+  const shellGeo = new THREE.SphereGeometry(1.12, 64, 48);
   const shellMat = new THREE.MeshPhysicalMaterial({
-    color: 0xe0f2fe,
+    color: 0xe7f2ff,
     metalness: 0.0,
-    roughness: 0.05,
-    transmission: 0.92,
-    thickness: 0.4,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.05,
-    ior: 1.45,
-    envMapIntensity: 1.5,
+    roughness: 0.12,
+  transmission: 0.76,
+  clearcoat: 1.0,
+    clearcoatRoughness: 0.08,
+    ior: 1.48,
+    envMapIntensity: 1.2,
     transparent: true,
-    opacity: 0.4,
+    opacity: 0.62,
     side: THREE.DoubleSide,
   });
   const shell = new THREE.Mesh(shellGeo, shellMat);
@@ -409,6 +410,10 @@
     clickableSatellites.push(satMesh);
     return { ...cfg, mesh: satMesh };
   });
+  const orbitDetails = [wireframe, ring1, ring2, ring3, ...satellites.map((satellite) => satellite.mesh)];
+  orbitDetails.forEach((detail) => {
+    detail.visible = false;
+  });
 
   /* ── 5. Constellation Nodes — InstancedMesh ──────────────── */
   const nodeGeo = new THREE.SphereGeometry(0.015, 6, 6);
@@ -436,9 +441,10 @@
     nodePositions.push({ x, y, z, speed: 0.1 + Math.random() * 0.3 });
   }
   scene.add(nodes);
+  nodes.visible = false;
 
   /* ── 6. Floating Particle Dust ───────────────────────────── */
-  const dustCount = IS_MOBILE ? 280 : 750;
+  const dustCount = IS_MOBILE ? 140 : 360;
   const dustGeo = new THREE.BufferGeometry();
   const dustPositions = new Float32Array(dustCount * 3);
   for (let i = 0; i < dustCount; i++) {
@@ -450,9 +456,9 @@
 
   const dustMat = new THREE.PointsMaterial({
     color: 0x7dd3fc,
-    size: 0.022,
+    size: 0.014,
     transparent: true,
-    opacity: 0.42,
+    opacity: 0.2,
     sizeAttenuation: true,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
@@ -468,6 +474,7 @@
     { c1: new THREE.Color(0x38bdf8), c2: new THREE.Color(0xfbbf24), c3: new THREE.Color(0x2dd4bf) },
   ];
   const lerpColor = new THREE.Color();
+  let selectedAccent = null;
 
   /* ── Raycaster & Interaction State ───────────────────────── */
   const raycaster = new THREE.Raycaster();
@@ -563,9 +570,34 @@
     triggerPulse() {
       pulseStrength = 1.0;
     },
+    setAccentColor(hex) {
+      selectedAccent = new THREE.Color(hex);
+      const hsl = {};
+      selectedAccent.getHSL(hsl);
+      const mid = new THREE.Color().setHSL(hsl.h, Math.min(1, hsl.s * 0.86), Math.min(0.78, hsl.l + 0.2));
+      const highlight = new THREE.Color().setHSL((hsl.h + 0.12) % 1, Math.min(0.9, hsl.s * 0.72), 0.72);
+      coreMat.uniforms.uColor1.value.copy(selectedAccent).multiplyScalar(0.58);
+      coreMat.uniforms.uColor2.value.copy(mid);
+      coreMat.uniforms.uColor3.value.copy(highlight);
+      haloMat.uniforms.uColor.value.copy(mid);
+      rimLight.color.copy(mid);
+      wireMat.color.copy(selectedAccent);
+      document.documentElement.style.setProperty('--accent', hex);
+    },
+    resetAccentColor() {
+      selectedAccent = null;
+      document.documentElement.style.removeProperty('--accent');
+    },
     setOrbitMode(enabled) {
       orbitMode = Boolean(enabled);
       document.body.classList.toggle('orbit-mode', orbitMode);
+      const compact = window.innerWidth < 768;
+      rig.position.set(orbitMode ? 0 : compact ? 2 : 3.05, orbitMode ? 0 : -0.55, 0);
+      rig.scale.setScalar(orbitMode ? 1 : compact ? 0.35 : 0.45);
+      orbitDetails.forEach((detail) => {
+        detail.visible = orbitMode;
+      });
+      nodes.visible = orbitMode;
       if (!orbitMode && orbitTooltip) {
         orbitTooltip.classList.remove('visible');
         canvas.style.cursor = '';
@@ -580,6 +612,11 @@
 
   /* ── Resize Handler ──────────────────────────────────────── */
   function onResize() {
+    const compact = window.innerWidth < 768;
+    if (!orbitMode) {
+      rig.position.set(compact ? 2 : 3.05, -0.55, 0);
+      rig.scale.setScalar(compact ? 0.35 : 0.45);
+    }
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
@@ -623,6 +660,15 @@
     coreMat.uniforms.uColor2.value.copy(lerpColor.copy(a.c2).lerp(b.c2, frac));
     coreMat.uniforms.uColor3.value.copy(lerpColor.copy(a.c3).lerp(b.c3, frac));
     rimLight.color.copy(coreMat.uniforms.uColor2.value);
+    if (selectedAccent) {
+      const hue = {};
+      selectedAccent.getHSL(hue);
+      coreMat.uniforms.uColor1.value.copy(selectedAccent).multiplyScalar(0.58);
+      coreMat.uniforms.uColor2.value.setHSL(hue.h, Math.min(1, hue.s * 0.86), Math.min(0.78, hue.l + 0.2));
+      coreMat.uniforms.uColor3.value.setHSL((hue.h + 0.12) % 1, Math.min(0.9, hue.s * 0.72), 0.72);
+      rimLight.color.copy(coreMat.uniforms.uColor2.value);
+      haloMat.uniforms.uColor.value.copy(coreMat.uniforms.uColor2.value);
+    }
 
     if (orbitMode) {
       orbitRot.x += (targetOrbitRot.x - orbitRot.x) * 0.08;

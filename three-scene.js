@@ -58,7 +58,7 @@
 
   /* ── Scene & Camera ──────────────────────────────────────── */
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x050608, 0.075);
+  scene.fog = new THREE.FogExp2(0x07060a, 0.075);
 
   const camera = new THREE.PerspectiveCamera(
     48,
@@ -99,14 +99,14 @@
   const envGeo = new THREE.SphereGeometry(10, 32, 16);
   const envMat = new THREE.MeshBasicMaterial({
     side: THREE.BackSide,
-    color: 0x070a10,
+    color: 0x0e0c13,
   });
   envScene.add(new THREE.Mesh(envGeo, envMat));
 
   const envPanels = [
-    { pos: [6, 5, -4], size: [6, 3], color: 0x38bdf8 },
-    { pos: [-6, 3, 2], size: [4, 4], color: 0xe0f2fe },
-    { pos: [0, -5, 5], size: [6, 2], color: 0x0284c7 },
+    { pos: [6, 5, -4], size: [6, 3], color: 0xd4af37 },
+    { pos: [-6, 3, 2], size: [4, 4], color: 0xf3d98b },
+    { pos: [0, -5, 5], size: [6, 2], color: 0x8b6f28 },
   ];
   const createdEnvMeshes = envPanels.map((p) => {
     const mesh = new THREE.Mesh(
@@ -129,13 +129,13 @@
   });
 
   /* ── Studio Lighting ─────────────────────────────────────── */
-  scene.add(new THREE.AmbientLight(0x1e293b, 0.45));
+  scene.add(new THREE.AmbientLight(0x262033, 0.45));
 
-  const keyLight = new THREE.DirectionalLight(0xe0f2fe, 0.9);
+  const keyLight = new THREE.DirectionalLight(0xfaf6ee, 0.9);
   keyLight.position.set(5, 7, 4);
   scene.add(keyLight);
 
-  const rimLight = new THREE.PointLight(0x38bdf8, 1.35, 18);
+  const rimLight = new THREE.PointLight(0xd4af37, 1.45, 18);
   rimLight.position.set(-4, 2.5, -2);
   scene.add(rimLight);
 
@@ -154,9 +154,9 @@
       uTime: { value: 0 },
       uPulse: { value: 0 },
       uMouse: { value: new THREE.Vector2(0, 0) },
-      uDeepColor: { value: new THREE.Color(0x050608) },
-      uMidColor: { value: new THREE.Color(0x0c1424) },
-      uAccentColor: { value: new THREE.Color(0x38bdf8) },
+      uDeepColor: { value: new THREE.Color(0x07060a) },
+      uMidColor: { value: new THREE.Color(0x141020) },
+      uAccentColor: { value: new THREE.Color(0xd4af37) },
     },
     vertexShader: /* glsl */ `
       uniform float uTime;
@@ -244,17 +244,17 @@
 
   /* ── 2. Architectural Translucent Glass Monoliths ────────── */
   const glassMat = new THREE.MeshPhysicalMaterial({
-    color: 0xe0f2fe,
-    metalness: 0.05,
+    color: 0xfaf6ee,
+    metalness: 0.08,
     roughness: 0.06,
     transmission: 0.88,
     thickness: 0.5,
     clearcoat: 1.0,
     clearcoatRoughness: 0.04,
     ior: 1.48,
-    envMapIntensity: 1.6,
+    envMapIntensity: 1.7,
     transparent: true,
-    opacity: 0.45,
+    opacity: 0.44,
   });
 
   const monolithConfigs = [
@@ -299,13 +299,13 @@
       speed: cfg.speed,
     };
 
-    // Crisp hairline edge frame around each glass monolith
+    // Crisp hairline gold edge frame around each glass monolith
     const edges = new THREE.LineSegments(
       new THREE.EdgesGeometry(geo),
       new THREE.LineBasicMaterial({
-        color: 0x38bdf8,
+        color: 0xd4af37,
         transparent: true,
-        opacity: 0.32,
+        opacity: 0.42,
       })
     );
     mesh.add(edges);
@@ -327,7 +327,7 @@
   dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
 
   const dustMat = new THREE.PointsMaterial({
-    color: 0x7dd3fc,
+    color: 0xf3d98b,
     size: 0.024,
     transparent: true,
     opacity: 0.28,

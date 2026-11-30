@@ -84,9 +84,9 @@
     composer.addPass(new THREE.RenderPass(scene, camera));
     bloomPass = new THREE.UnrealBloomPass(
       new THREE.Vector2(window.innerWidth, window.innerHeight),
-      0.26,
-      0.65,
-      0.78
+      0.32,
+      0.7,
+      0.72
     );
     composer.addPass(bloomPass);
   }
@@ -138,6 +138,10 @@
   const rimLight = new THREE.PointLight(0xd4af37, 1.45, 18);
   rimLight.position.set(-4, 2.5, -2);
   scene.add(rimLight);
+
+  const goldFillLight = new THREE.PointLight(0xf3d98b, 0.9, 16);
+  goldFillLight.position.set(4, 1.8, 2.5);
+  scene.add(goldFillLight);
 
   /* ── Main Rig ────────────────────────────────────────────── */
   const rig = new THREE.Group();
@@ -530,6 +534,7 @@
 
     dust.rotation.y = elapsed * 0.008;
     rimLight.position.x = Math.sin(elapsed * 0.25) * 4.5;
+    goldFillLight.position.x = Math.cos(elapsed * 0.2) * 4.2;
 
     if (composer) {
       composer.render();
